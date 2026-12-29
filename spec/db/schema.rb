@@ -23,6 +23,12 @@ ActiveRecord::Schema.define(version: 0) do
     t.string :other_type
   end
 
+  create_table :node_with_counter_caches do |t|
+    t.integer :parent_id
+    t.integer :children_count, default: 0, null: false
+    t.integer :direct_children_count, default: 0, null: false
+  end
+
   create_table :locations do |t|
     t.integer :parent_id
     t.string :name

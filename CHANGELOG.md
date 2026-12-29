@@ -1,4 +1,5 @@
 ### Version NEXT
+- ADD: Support for children counter cache option 
 - ADD: Ruby 4.1 to build matrix
 - BREAKING: Dropped support for Rails < 8
 - BREAKING: Dropped support old Rubies < 3.4

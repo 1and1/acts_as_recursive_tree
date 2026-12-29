@@ -24,6 +24,16 @@ class NodeWithOtherParentKey < ApplicationRecord
   acts_as_tree parent_key: :other_id
 end
 
+class NodeWithCounterCache < ApplicationRecord
+  acts_as_tree counter_cache: true
+end
+
+class NodeWithCustomCounterCache < ApplicationRecord
+  self.table_name = 'node_with_counter_caches'
+
+  acts_as_tree counter_cache: :direct_children_count
+end
+
 class Location < ApplicationRecord
   acts_as_tree
 end

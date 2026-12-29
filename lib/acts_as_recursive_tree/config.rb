@@ -7,12 +7,20 @@ module ActsAsRecursiveTree
   class Config
     attr_reader :parent_key, :parent_type_column, :depth_column, :dependent
 
-    def initialize(model_class:, parent_key:, parent_type_column:, depth_column: :recursive_depth, dependent: nil)
+    def initialize( # rubocop:todo Metrics/ParameterLists
+      model_class:,
+      parent_key:,
+      parent_type_column:,
+      depth_column: :recursive_depth,
+      dependent: nil,
+      counter_cache: nil
+    )
       @model_class        = model_class
       @parent_key         = parent_key
       @parent_type_column = parent_type_column
       @depth_column       = depth_column
       @dependent          = dependent
+      @counter_cache      = counter_cache
     end
 
     #
@@ -20,6 +28,15 @@ module ActsAsRecursiveTree
     # @return [Symbol]
     def primary_key
       @primary_key ||= @model_class.primary_key.to_sym
+    end
+
+    def counter_cache_name
+      case @counter_cache
+      when TrueClass
+        :children_count
+      when Symbol
+        @counter_cache
+      end
     end
 
     #
