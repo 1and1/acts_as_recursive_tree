@@ -1,3 +1,8 @@
+### Version NEXT
+- ADD: Ruby 4.1 to build matrix
+- BREAKING: Dropped support for Rails < 8
+- BREAKING: Dropped support old Rubies < 3.4
+
 ### Version 4.1.1
 - ADD: Future support for change in Rails 8.2
 

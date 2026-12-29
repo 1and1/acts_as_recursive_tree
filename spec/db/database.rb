@@ -2,8 +2,8 @@
 
 require 'fileutils'
 
-database_folder           = "#{File.dirname(__FILE__)}/../db"
-database_adapter          = 'sqlite'
+database_folder  = "#{File.dirname(__FILE__)}/../db"
+database_adapter = 'sqlite'
 
 # Logger setup
 ActiveRecord::Base.logger = nil
@@ -12,13 +12,8 @@ ActiveRecord::Migration.verbose = false
 
 ActiveRecord::Base.configurations = YAML.safe_load_file("#{database_folder}/database.yml")
 
-if ActiveRecord.version >= Gem::Version.new('6.1.0')
-  config = ActiveRecord::Base.configurations.configs_for env_name: database_adapter, name: 'primary'
-  database = config.database
-else
-  config = ActiveRecord::Base.configurations[database_adapter]
-  database = config['database']
-end
+config   = ActiveRecord::Base.configurations.configs_for env_name: database_adapter, name: 'primary'
+database = config.database
 
 # remove database if present
 FileUtils.rm database, force: true

@@ -14,20 +14,17 @@ Luckily, there is already a SQL standard that makes it very easy to retrieve dat
 
 ## Supported environments
 ActsAsRecursiveTree currently supports following ActiveRecord versions and is tested for compatibility:
-  * ActiveRecord 7.0.x
-  * ActiveRecord 7.1.x
-  * ActiveRecord 7.2.x
   * ActiveRecord 8.0.x
   * ActiveRecord 8.1.x
   * ActiveRecord NEXT (from git)
 
+If you have an ActiveRecord version < 8.0 then stick to the 4.x release of this gem.  
+
 ## Supported Rubies
 ActsAsRecursiveTree is tested with following rubies:
-  * MRuby 3.1
-  * MRuby 3.2
-  * MRuby 3.3
   * MRuby 3.4
   * MRuby 4.0
+  * MRuby 4.1
 
 Other Ruby implementations are not tested, but should also work.
 
