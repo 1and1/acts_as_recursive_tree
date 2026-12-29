@@ -44,7 +44,7 @@ Or install it yourself as:
 
     $ gem install acts_as_recursive_tree
 
-
+## Usage
 In your model class add following line:
 
 ```ruby
@@ -64,13 +64,30 @@ Some extra special stuff - if your parent relation is also polymorphic, then spe
 recursive_tree parent_type_column: :some_other_type_column
 ```
 
-Controlling deletion behaviour:
+### Controlling deletion behaviour:
 
 By default, it is up to the user code to delete all child nodes in a tree when a parent node gets deleted. This can be controlled by the `:dependent` option, which will be set on the `children` association (see [#has_many](https://api.rubyonrails.org/classes/ActiveRecord/Associations/ClassMethods.html#method-i-has_many) in the Rails doc).
 
 ```ruby
 recursive_tree dependent: :nullify # or :destroy, etc.
 ```
+
+### Children counter cache
+
+You can enable children counter cache by simply passing following option:
+
+```ruby
+recursive_tree counter_cache: true
+```
+
+This will assume you have a `children_count` column present on your table that will  be used to store the children count using ActiveRecords counter cache option.
+You can also pass a symbol when the column does not follow the standard naming scheme:
+
+```ruby
+recursive_tree counter_cache: :node_count
+```
+
+Iny any case you are responsible for ensuring the column is present.
 
 ## Usage
 
