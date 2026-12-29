@@ -8,8 +8,8 @@ module ActsAsRecursiveTree
     # Constructs the Arel necessary for recursion.
     #
     class RelationBuilder
-      def self.build(klass, ids, exclude_ids: false, &block)
-        new(klass, ids, exclude_ids:, &block).build
+      def self.build(klass, ids, exclude_ids: false, &)
+        new(klass, ids, exclude_ids:, &).build
       end
 
       class_attribute :traversal_strategy, instance_writer: false
@@ -20,12 +20,12 @@ module ActsAsRecursiveTree
       delegate :primary_key, :depth_column, :parent_key, :parent_type_column, to: :config
       delegate :depth_present?, :depth, :condition, :ensure_ordering, to: :@query_opts
 
-      def initialize(klass, ids, exclude_ids: false, &block)
+      def initialize(klass, ids, exclude_ids: false, &)
         @klass       = klass
         @ids         = ActsAsRecursiveTree::Options::Values.create(ids, klass._recursive_tree_config)
         @without_ids = exclude_ids
 
-        @query_opts = get_query_options(&block)
+        @query_opts = get_query_options(&)
 
         # random seed for the temp tables
         @rand_int = SecureRandom.rand(1_000_000)

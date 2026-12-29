@@ -2,9 +2,9 @@
 
 source "https://rubygems.org"
 
-git "https://github.com/rails/rails.git", :branch => "main" do
+git "https://github.com/rails/rails.git", branch: "main" do
   gem "activerecord"
   gem "activesupport"
 end
 
-gemspec :path => "../"
+gemspec path: "../"
